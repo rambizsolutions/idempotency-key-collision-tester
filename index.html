@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idempotency Key Scheme Auditor</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Idempotency Key Scheme Auditor</h1>
+  <p class="sub">Describe your key scheme. Get a scenario table, collision classes, and the minimal fix for each hole.</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="scheme-h">
+    <h2 id="scheme-h">1. Scheme</h2>
+    <div class="grid">
+      <label>Prefix
+        <input id="prefix" type="text" value="idem" autocomplete="off">
+      </label>
+      <label>Entity ID source
+        <select id="entitySource">
+          <option value="account">account_id</option>
+          <option value="api_key">api_key_id</option>
+          <option value="tenant">tenant_id</option>
+          <option value="none">none (global)</option>
+        </select>
+      </label>
+      <label>Request hash inputs
+        <select id="hashInputs">
+          <option value="body">body only</option>
+          <option value="body+path">body + path</option>
+          <option value="body+path+method">body + path + method</option>
+          <option value="body+path+method+query">body + path + method + query</option>
+        </select>
+      </label>
+      <label>Hash algorithm
+        <select id="hashAlgo">
+          <option value="sha256">sha256 (truncated 16 hex)</option>
+          <option value="sha256-full">sha256 (full 64 hex)</option>
+          <option value="none">none (raw body)</option>
+        </select>
+      </label>
+      <label>TTL (seconds)
+        <input id="ttl" type="number" min="0" step="1" value="86400">
+      </label>
+      <label>TTL enforced?
+        <select id="ttlEnforced">
+          <option value="yes">yes</option>
+          <option value="no">no</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint">Key shape: <code id="keyShape">—</code></p>
+  </section>
+
+  <section class="panel" aria-labelledby="scen-h">
+    <h2 id="scen-h">2. Scenario table</h2>
+    <div class="table-wrap">
+      <table id="scenarioTable">
+        <thead>
+          <tr><th>Scenario</th><th>Class</th><th>Verdict</th><th>Why</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="holes-h">
+    <h2 id="holes-h">3. Collision classes &amp; minimal fixes</h2>
+    <ul id="holes" class="holes"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Level 26 · Idempotency Key Scheme Auditor · runs fully offline.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
